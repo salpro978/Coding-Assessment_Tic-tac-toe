@@ -43,6 +43,13 @@ if (isset($_POST['fill'])) {
     $winner = winChecker($board);
     $turn = $turn === 'X' ? 'O' : 'X';
   }
+
+  if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'fetch') {
+    header('Content-Type: application/json');
+    echo json_encode(['board' => $board, 'winner' => $winner, 'turn' => $turn]);
+    exit;
+  }
+
   header('Location: ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
   exit;
 }
