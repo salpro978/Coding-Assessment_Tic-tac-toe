@@ -11,7 +11,7 @@ if ($board === null || isset($_GET['reset'])) {
   $winner = null;
 
   if (isset($_GET['reset'])) {
-    header('Location: ' . strtok($_SERVER['REQUEST_URI']) . '?');
+    header('Location: ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
     exit;
   }
 }
@@ -38,9 +38,11 @@ function winChecker(array $board): ?string
 
 if (isset($_POST['fill'])) {
   $cellNum = (int) $_POST['fill'];
-  if ($cellNum >= 0 && $cellNum < 9 && $board[$cellNum] === '') {
+  if ($winner === null && $cellNum >= 0 && $cellNum < 9 && $board[$cellNum] === '') {
     $board[$cellNum] = $turn;
     $winner = winChecker($board);
     $turn = $turn === 'X' ? 'O' : 'X';
   }
+  header('Location: ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+  exit;
 }

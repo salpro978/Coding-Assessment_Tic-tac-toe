@@ -11,3 +11,7 @@
   padding: 4px;
   border-radius: 0px;
 }
+
+.board .btn:disabled {
+  opacity: 1;
+}
