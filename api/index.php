@@ -28,6 +28,43 @@
   </form>
 
   <p><a href="?reset=1" class="btn btn-primary mt-4">Play Again</a></p>
+
+  <script>
+    const form = document.querySelector('.board');
+    const statusText = document.querySelector('h2');
+
+    form.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || btn.disabled) return;
+      e.preventDefault();
+
+      const res = await fetch('', {
+        method: 'POST',
+        headers: {
+          'X-Requested-With': 'fetch'
+        },
+        body: new URLSearchParams({
+          fill: btn.value
+        }),
+      });
+      render(await res.json());
+    });
+
+    function render({
+      board,
+      winner,
+      turn
+    }) {
+      form.querySelectorAll('button').forEach((b, i) => {
+        b.textContent = board[i];
+        b.disabled = board[i] !== '' || winner !== null;
+      });
+      statusText.textContent =
+        winner === 'Tie' ? 'Tie!' :
+        winner ? 'The winner: ' + winner :
+        'Turn: ' + turn;
+    }
+  </script>
 </body>
 
 </html>
