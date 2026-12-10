@@ -1,0 +1,13 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 4px;
+}
+
+.board .btn {
+  font-size: 64px;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 0px;
+}
