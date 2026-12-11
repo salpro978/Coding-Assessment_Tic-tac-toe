@@ -15,3 +15,10 @@
 .board .btn:disabled {
   opacity: 1;
 }
+
+.board .btn {
+  --bs-btn-hover-bg: #e9ecef;
+  --bs-btn-hover-color: #212529;
+  --bs-btn-active-bg: #dee2e6;
+  --bs-btn-active-color: #212529;
+}
